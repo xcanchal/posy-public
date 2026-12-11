@@ -1,38 +1,31 @@
 # Privacy Policy for Posy Period Tracker
 
-**Last updated: March 10, 2026**
+**Last updated: December 11, 2026**
 
-Posy is a privacy-first period tracker designed with your privacy as the top priority. Your health and cycle data **never** leaves your device. However, Posy displays ads powered by Google AdMob, which may collect certain non-health data as described below.
+Posy is a privacy-first period tracker built on a simple promise: **zero ads, zero tracking, and 100% on-device health data.** Your cycle records, symptoms, moods, and notes never leave your device.
 
 ## Your Health Data
 
-We do **NOT** collect, store, or transmit any of your personal health data. All cycle data, logs, and settings are stored locally on your device only. We have no servers, and we cannot access your information.
+We do **NOT** collect, store, sell, or transmit any of your personal health data. All cycle history, daily logs, and app settings are stored locally on your device only. We operate no user accounts and no health-data servers, and we have no way to access your information.
 
-## Advertising (Google AdMob)
+## No Advertising or Analytics Tracking
 
-Posy uses **Google AdMob** to display advertisements. AdMob may collect the following data to serve and measure ads:
+Posy contains **no advertisements, no ad SDKs, and no third-party behavioral analytics or cross-app tracking**. We do not access your device advertising identifier (IDFA) and never share data with advertisers or data brokers.
 
-- Advertising identifier (IDFA) — only with your explicit consent via Apple's App Tracking Transparency (ATT) prompt
-- Device information (model, OS version)
-- Approximate location (derived from IP address)
-- IP address
-- Ad interaction data (impressions, clicks)
+## In-App Purchases & Subscriptions
 
-If you deny tracking consent in the ATT prompt, AdMob will serve non-personalized ads and will not access your IDFA.
+Optional **Posy Premium** subscriptions are processed securely by Apple through the App Store. We use [RevenueCat](https://www.revenuecat.com/privacy) solely to validate anonymous App Store subscription receipts so the app can unlock Premium features and restore purchases across your devices.
 
-Google's data collection is governed by the [Google Privacy Policy](https://policies.google.com/privacy).
+- RevenueCat receives only anonymous subscription and purchase status metadata (no name, email, or health data).
+- No cycle logs, symptoms, or personal health entries are ever shared with Apple or RevenueCat.
 
-## App Tracking Transparency (iOS)
+## Local Notifications & App Lock
 
-On iOS, Posy will ask for your permission before allowing any cross-app tracking via Apple's App Tracking Transparency framework. You can change this permission at any time in **Settings → Privacy & Security → Tracking**.
+Cycle reminders and optional discreet lock-screen notifications are scheduled locally on your device. Optional Face ID / Touch ID App Lock uses Apple's on-device biometric authentication; Posy never receives or stores biometric data.
 
-## Third Parties
+## Your Rights & Control
 
-We do not share your health or personal data with any third party. Google AdMob operates independently under its own privacy policy and only has access to the advertising-related data described above.
-
-## Your Rights
-
-Your health data is fully under your control — you can export or delete it at any time from the app settings. To opt out of personalized ads, deny tracking in the ATT prompt or update your choice in iOS Settings.
+Because your data lives exclusively on your device, you are always in complete control. You can export a local backup, import a backup, generate a local PDF health report, or permanently erase all data at any time from **Settings**.
 
 ## Changes to This Policy
 
