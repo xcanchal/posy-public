@@ -2,2073 +2,1096 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Posy - Period Tracker & Log | Simple, Private Cycle Tracking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Posy – Private Period Tracker for iPhone | Zero Ads, 100% On-Device</title>
     <meta
       name="description"
-      content="Posy is a beautifully simple period tracker that keeps your data private. Track cycles, predict periods, log moods & symptoms, and get insights — all stored locally on your device."
+      content="Posy is a calm, private period tracker for iPhone. Track your cycle, see 2-year predictions, log moods and symptoms, add Home Screen widgets and export doctor-ready PDFs. Zero ads, zero tracking, 100% on-device."
     />
-    <meta
-      name="keywords"
-      content="period tracker, menstrual cycle, cycle tracking, period prediction, mood tracker, symptom log, privacy, health app, iOS"
-    />
+    <meta name="theme-color" content="#FCF8F5" />
+    <link rel="canonical" href="https://xcanchal.github.io/posy-public/" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Posy - Period Tracker & Log" />
-    <meta
-      property="og:description"
-      content="Beautifully simple period tracking. 100% private. All data stays on your device."
-    />
+    <meta property="og:title" content="Posy – Private Period Tracker" />
+    <meta property="og:description" content="Zero ads. Zero tracking. 100% on-device. A calm period tracker for iPhone." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://xcanchal.github.io/posy-public/" />
     <meta property="og:image" content="https://xcanchal.github.io/posy-public/images/og-image.png" />
-    <meta property="og:image:width" content="2700" />
-    <meta property="og:image:height" content="1940" />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Posy - Period Tracker & Log" />
-    <meta name="twitter:description" content="Beautifully simple period tracking. 100% private. All data stays on your device." />
+    <meta name="twitter:title" content="Posy – Private Period Tracker" />
+    <meta name="twitter:description" content="Zero ads. Zero tracking. 100% on-device." />
     <meta name="twitter:image" content="https://xcanchal.github.io/posy-public/images/og-image.png" />
 
-    <!-- Favicon (use app icon) -->
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="apple-touch-icon" href="images/screenshots/icon.png" />
+    <link rel="preload" href="fonts/playfair-700.woff2" as="font" type="font/woff2" crossorigin />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "MobileApplication",
         "name": "Posy: Period Tracker & Log",
         "operatingSystem": "iOS",
         "applicationCategory": "HealthApplication",
-        "description": "Beautifully simple period tracker. Track cycles, predict periods, log moods & symptoms, and get insights. 100% private — all data stays on your device.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "author": {
-          "@type": "Person",
-          "name": "Xavier Canchal"
-        }
+        "description": "A calm, private period tracker. Cycle tracking, 2-year predictions, mood and symptom logging, widgets and PDF reports. Zero ads, zero tracking, 100% on-device.",
+        "inLanguage": ["en", "es", "fr", "de", "pt-BR", "it"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "downloadUrl": "https://apps.apple.com/app/id6758400519",
+        "author": { "@type": "Person", "name": "Xavier Canchal" }
       }
     </script>
 
     <style>
-      /* ===== CSS Custom Properties ===== */
-      :root {
-        --pink-50: #fff5f7;
-        --pink-100: #fce8ed;
-        --pink-200: #fcd5dd;
-        --pink-300: #f5a0b1;
-        --pink-400: #e8758c;
-        --pink-500: #d4506a;
-        --pink-600: #b83a54;
-        --cream: #fffaf8;
-        --text-primary: #2d2d2d;
-        --text-secondary: #666;
-        --text-light: #999;
-        --white: #ffffff;
-        --shadow-sm: 0 2px 8px rgba(232, 117, 140, 0.1);
-        --shadow-md: 0 8px 30px rgba(232, 117, 140, 0.15);
-        --shadow-lg: 0 20px 60px rgba(232, 117, 140, 0.2);
-        --shadow-phone:
-          0 25px 80px rgba(0, 0, 0, 0.15), 0 10px 30px rgba(232, 117, 140, 0.1);
-        --radius-sm: 12px;
-        --radius-md: 20px;
-        --radius-lg: 32px;
-        --font:
-          "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          sans-serif;
+      @font-face {
+        font-family: "Playfair Display";
+        src: url("fonts/playfair-700.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Playfair Display";
+        src: url("fonts/playfair-700-italic.woff2") format("woff2");
+        font-weight: 700;
+        font-style: italic;
+        font-display: swap;
       }
 
-      /* ===== Reset & Base ===== */
+      :root {
+        --paper: #fcf8f5;
+        --wash: #fdf0e6;
+        --surface: #ffffff;
+        --tint: #f6efea;
+        --border: #f0e5de;
+        --ink: #1f191c;
+        --ink-2: #4a3f44;
+        --muted: #74666c;
+        --pink: #ec4899;
+        --pink-dark: #db2777;
+        --pink-text: #be185d;
+        --pink-soft: #fce7f3;
+        --green: #22c55e;
+        --green-soft: #dcfce7;
+        --green-text: #15803d;
+        --violet: #a855f7;
+        --violet-soft: #f3e8ff;
+        --violet-text: #7e22ce;
+        --amber: #f59e0b;
+        --amber-soft: #fef3c7;
+        --amber-text: #b45309;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --radius: 20px;
+        --max: 1120px;
+      }
+
       *,
       *::before,
       *::after {
-        margin: 0;
-        padding: 0;
         box-sizing: border-box;
       }
 
       html {
-        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
         -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
       }
 
       body {
-        font-family: var(--font);
-        color: var(--text-primary);
-        background: var(--white);
-        line-height: 1.6;
-        overflow-x: hidden;
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
       }
 
       img {
+        display: block;
         max-width: 100%;
         height: auto;
-        display: block;
       }
 
       a {
-        color: var(--pink-400);
-        text-decoration: none;
-        transition: color 0.2s;
+        color: var(--pink-text);
       }
 
-      a:hover {
-        color: var(--pink-500);
+      :focus-visible {
+        outline: 3px solid var(--pink);
+        outline-offset: 3px;
+        border-radius: 6px;
       }
 
-      /* ===== Typography ===== */
+      .wrap {
+        max-width: var(--max);
+        margin-inline: auto;
+        padding-inline: 1.25rem;
+      }
+
       h1,
       h2,
-      h3,
-      h4 {
-        line-height: 1.2;
-        font-weight: 800;
+      h3 {
+        font-family: var(--serif);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.12;
+        margin: 0;
+        text-wrap: balance;
       }
-
+      h1 em,
+      h2 em {
+        font-style: italic;
+        color: var(--pink);
+      }
       h1 {
-        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
       }
-
       h2 {
-        font-size: clamp(1.8rem, 4vw, 2.8rem);
-        text-align: center;
-        margin-bottom: 1rem;
+        font-size: clamp(2rem, 4.2vw, 3rem);
+      }
+      h3 {
+        font-size: 1.3rem;
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
       }
 
-      .section-subtitle {
-        text-align: center;
-        color: var(--text-secondary);
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--pink);
+      }
+
+      .lead {
         font-size: 1.15rem;
-        max-width: 600px;
-        margin: 0 auto 3.5rem;
-        line-height: 1.7;
+        color: var(--muted);
+        max-width: 34rem;
       }
 
-      /* ===== Layout ===== */
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 24px;
+      .section-head {
+        display: grid;
+        gap: 1rem;
+        justify-items: center;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .section-head .lead {
+        margin-inline: auto;
       }
 
       section {
-        padding: 100px 0;
+        padding-block: 5.5rem;
       }
 
-      /* ===== Navigation ===== */
-      nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        background: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid rgba(232, 117, 140, 0.1);
-        transition: box-shadow 0.3s;
-      }
-
-      nav.scrolled {
-        box-shadow: var(--shadow-sm);
-      }
-
-      .nav-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 24px;
-        height: 72px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .nav-logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 800;
-        font-size: 1.3rem;
-        color: var(--text-primary);
-      }
-
-      .nav-logo img {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-      }
-
-      .nav-logo-placeholder {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--pink-300), var(--pink-400));
-        display: flex;
+      /* Buttons */
+      .btn {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.2rem;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-        list-style: none;
-      }
-
-      .nav-links a {
-        color: var(--text-secondary);
-        font-weight: 600;
-        font-size: 0.95rem;
-        transition: color 0.2s;
-      }
-
-      .nav-links a:hover {
-        color: var(--pink-400);
-      }
-
-      .nav-cta {
-        background: var(--pink-400);
-        color: var(--white) !important;
-        padding: 10px 24px;
-        border-radius: 50px;
+        gap: 0.6rem;
+        min-height: 52px;
+        padding: 0.8rem 1.6rem;
+        border-radius: 999px;
         font-weight: 700;
-        font-size: 0.95rem;
-        transition:
-          background 0.2s,
-          transform 0.2s;
+        font-size: 1rem;
+        text-decoration: none;
+        touch-action: manipulation;
       }
-
-      .nav-cta:hover {
-        background: var(--pink-500);
-        color: var(--white) !important;
-        transform: translateY(-1px);
-      }
-
-      .mobile-menu-btn {
-        display: none;
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 8px;
-      }
-
-      .mobile-menu-btn span {
-        display: block;
-        width: 24px;
-        height: 2px;
-        background: var(--text-primary);
-        margin: 6px 0;
-        border-radius: 2px;
-        transition: all 0.3s;
-      }
-
-      /* ===== Hero Section ===== */
-      .hero {
-        padding: 140px 0 100px;
-        background: linear-gradient(
-          180deg,
-          var(--pink-50) 0%,
-          var(--white) 100%
-        );
-        position: relative;
-        overflow: hidden;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        top: -200px;
-        right: -200px;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(
-          circle,
-          rgba(232, 117, 140, 0.08) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        bottom: -100px;
-        left: -100px;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(
-          circle,
-          rgba(245, 160, 177, 0.06) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-      }
-
-      .hero .container {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-
-      .hero-content {
-        max-width: 520px;
-      }
-
-      .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: var(--pink-100);
-        color: var(--pink-500);
-        padding: 8px 16px;
-        border-radius: 50px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        margin-bottom: 24px;
-      }
-
-      .hero h1 {
-        margin-bottom: 20px;
-        color: var(--text-primary);
-      }
-
-      .hero h1 span {
-        background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .hero-description {
-        font-size: 1.15rem;
-        color: var(--text-secondary);
-        margin-bottom: 36px;
-        line-height: 1.8;
-      }
-
-      .hero-buttons {
-        display: flex;
-        gap: 16px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-
       .btn-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: var(--pink-400);
-        color: var(--white);
-        padding: 16px 32px;
-        border-radius: 50px;
-        font-weight: 700;
-        font-size: 1.05rem;
-        transition: all 0.3s;
-        box-shadow: 0 4px 20px rgba(232, 117, 140, 0.3);
+        background: var(--pink);
+        color: #fff;
       }
-
       .btn-primary:hover {
-        background: var(--pink-500);
-        color: var(--white);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(232, 117, 140, 0.4);
+        background: var(--pink-dark);
       }
-
-      .btn-primary svg {
+      .btn-ghost {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        background: var(--tint);
+      }
+      .btn svg {
         width: 20px;
         height: 20px;
-      }
-
-      .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--text-secondary);
-        padding: 16px 24px;
-        font-weight: 600;
-        font-size: 1.05rem;
-        transition: color 0.2s;
-      }
-
-      .btn-secondary:hover {
-        color: var(--pink-400);
-      }
-
-      .hero-trust {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        margin-top: 40px;
-        padding-top: 32px;
-        border-top: 1px solid var(--pink-100);
-      }
-
-      .trust-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.9rem;
-        color: var(--text-secondary);
-      }
-
-      .trust-item svg {
-        width: 18px;
-        height: 18px;
-        color: var(--pink-400);
         flex-shrink: 0;
       }
 
-      /* ===== Hero Visual ===== */
-      .hero-visual {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
       }
-
-      .hero-screenshot {
-        position: relative;
-        max-width: 380px;
-        animation: heroFloat 6s ease-in-out infinite;
-      }
-
-      .hero-screenshot img {
-        width: 100%;
-        height: auto;
-        border-radius: var(--radius-lg);
-        filter: drop-shadow(0 20px 60px rgba(232, 117, 140, 0.25));
-      }
-
-      /* Decorative elements around hero image */
-      .deco-flower {
-        position: absolute;
-        z-index: 3;
-        animation: float 6s ease-in-out infinite;
-      }
-
-      .deco-flower-1 {
-        top: -20px;
-        right: -30px;
-        width: 80px;
-        height: 80px;
-        animation-delay: 0s;
-      }
-
-      .deco-flower-2 {
-        bottom: 80px;
-        left: -40px;
-        width: 60px;
-        height: 60px;
-        animation-delay: 2s;
-      }
-
-      .deco-flower-3 {
-        top: 120px;
-        right: -50px;
-        width: 50px;
-        height: 50px;
-        animation-delay: 4s;
-      }
-
-      .deco-heart {
-        position: absolute;
-        z-index: 3;
-      }
-
-      .deco-heart-1 {
-        top: 60px;
-        left: -20px;
-        animation: floatHeart 5s ease-in-out infinite;
-      }
-
-      .deco-heart-2 {
-        bottom: 140px;
-        right: -20px;
-        animation: floatHeart 5s ease-in-out infinite 1.5s;
-      }
-
-      @keyframes heroFloat {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-12px);
-        }
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0deg);
-        }
-        50% {
-          transform: translateY(-15px) rotate(5deg);
-        }
-      }
-
-      @keyframes floatHeart {
-        0%,
-        100% {
-          transform: translateY(0) scale(1);
-        }
-        50% {
-          transform: translateY(-10px) scale(1.1);
-        }
-      }
-
-      /* ===== Features Section ===== */
-      .features {
-        background: var(--white);
-      }
-
-      .features h2 span {
-        color: var(--pink-400);
-      }
-
-      .features-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 32px;
-      }
-
-      .feature-card {
-        background: var(--white);
-        border: 1px solid var(--pink-100);
-        border-radius: var(--radius-md);
-        padding: 36px 28px;
-        transition: all 0.3s;
-        width: calc((100% - 64px) / 3);
-      }
-
-      .feature-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-md);
-        border-color: transparent;
-      }
-
-      .feature-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 16px;
+      .site-header .wrap {
         display: flex;
         align-items: center;
-        justify-content: center;
-        margin-bottom: 20px;
-      }
-
-      .feature-icon svg {
-        width: 28px;
-        height: 28px;
-      }
-
-      .feature-icon-pink {
-        background: var(--pink-100);
-        color: var(--pink-400);
-      }
-      .feature-icon-coral {
-        background: #fde8e0;
-        color: #e07850;
-      }
-      .feature-icon-purple {
-        background: #f0e4f7;
-        color: #9b59b6;
-      }
-      .feature-icon-green {
-        background: #e0f5e9;
-        color: #4caf76;
-      }
-      .feature-icon-amber {
-        background: #fff3e0;
-        color: #e09b40;
-      }
-      .feature-icon-blue {
-        background: #e0ecf7;
-        color: #5088c5;
-      }
-
-      .feature-card h3 {
-        font-size: 1.2rem;
-        margin-bottom: 10px;
-        font-weight: 700;
-      }
-
-      .feature-card p {
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-        line-height: 1.6;
-      }
-
-      /* ===== App Showcase Section ===== */
-      .showcase {
-        background: linear-gradient(
-          180deg,
-          var(--pink-50) 0%,
-          var(--white) 100%
-        );
-        overflow: hidden;
-      }
-
-      .showcase h2 span {
-        color: var(--pink-400);
-      }
-
-      .showcase-scroll {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        padding: 20px 0 40px;
-        flex-wrap: wrap;
-      }
-
-      .showcase-card {
-        flex: 0 0 auto;
-        width: 210px;
-        border-radius: var(--radius-md);
-        overflow: hidden;
-        box-shadow: var(--shadow-md);
-        transition:
-          transform 0.3s,
-          box-shadow 0.3s;
-        background: var(--white);
-      }
-
-      .showcase-card:hover {
-        transform: translateY(-6px);
-        box-shadow: var(--shadow-lg);
-      }
-
-      .showcase-card img {
-        width: 100%;
-        height: auto;
-        display: block;
-      }
-
-      /* ===== Privacy Section ===== */
-      .privacy {
-        background: var(--white);
-        position: relative;
-      }
-
-      .privacy-wrapper {
-        background: linear-gradient(
-          135deg,
-          var(--pink-50) 0%,
-          #fef0f3 50%,
-          var(--pink-50) 100%
-        );
-        border-radius: var(--radius-lg);
-        padding: 80px 60px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 60px;
-        align-items: center;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .privacy-wrapper::before {
-        content: "";
-        position: absolute;
-        top: -80px;
-        right: -80px;
-        width: 300px;
-        height: 300px;
-        background: radial-gradient(
-          circle,
-          rgba(232, 117, 140, 0.06) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-      }
-
-      .privacy-content {
-        position: relative;
-        z-index: 1;
-      }
-
-      .privacy-content h2 {
-        text-align: left;
-        margin-bottom: 20px;
-      }
-
-      .privacy-content h2 span {
-        color: var(--pink-400);
-      }
-
-      .privacy-description {
-        color: var(--text-secondary);
-        font-size: 1.1rem;
-        line-height: 1.8;
-        margin-bottom: 32px;
-      }
-
-      .privacy-checklist {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      .privacy-checklist li {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
-        font-size: 1rem;
-        font-weight: 600;
-      }
-
-      .privacy-checklist svg {
-        width: 24px;
-        height: 24px;
-        color: var(--pink-400);
-        flex-shrink: 0;
-        margin-top: 2px;
-      }
-
-      .privacy-visual {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        z-index: 1;
-      }
-
-      .shield-graphic {
-        width: 260px;
-        height: 260px;
-        position: relative;
-      }
-
-      .shield-graphic svg {
-        width: 100%;
-        height: 100%;
-      }
-
-      .shield-ring {
-        position: absolute;
-        top: -20px;
-        left: -20px;
-        right: -20px;
-        bottom: -20px;
-        border: 2px dashed var(--pink-200);
-        border-radius: 50%;
-        animation: spin 30s linear infinite;
-      }
-
-      @keyframes spin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      /* ===== How It Works ===== */
-      .how-it-works {
-        background: var(--cream);
-      }
-
-      .how-it-works h2 span {
-        color: var(--pink-400);
-      }
-
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 40px;
-        position: relative;
-      }
-
-      .steps::before {
-        content: "";
-        position: absolute;
-        top: 44px;
-        left: 16%;
-        right: 16%;
-        height: 2px;
-        background: linear-gradient(
-          90deg,
-          var(--pink-200),
-          var(--pink-300),
-          var(--pink-200)
-        );
-      }
-
-      .step {
-        text-align: center;
-        position: relative;
-      }
-
-      .step-number {
-        width: 56px;
-        height: 56px;
-        background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
-        color: var(--white);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.3rem;
-        font-weight: 800;
-        margin: 0 auto 20px;
-        position: relative;
-        z-index: 1;
-        box-shadow: 0 4px 15px rgba(232, 117, 140, 0.3);
-      }
-
-      .step h3 {
-        font-size: 1.15rem;
-        margin-bottom: 10px;
-      }
-
-      .step p {
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-        line-height: 1.6;
-        max-width: 280px;
-        margin: 0 auto;
-      }
-
-      /* ===== FAQ Section ===== */
-      .faq {
-        background: var(--white);
-      }
-
-      .faq h2 span {
-        color: var(--pink-400);
-      }
-
-      .faq-list {
-        max-width: 760px;
-        margin: 0 auto;
-      }
-
-      .faq-item {
-        border-bottom: 1px solid var(--pink-100);
-      }
-
-      .faq-question {
-        width: 100%;
-        background: none;
-        border: none;
-        padding: 24px 0;
-        display: flex;
         justify-content: space-between;
-        align-items: center;
-        cursor: pointer;
-        font-family: var(--font);
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: var(--text-primary);
-        text-align: left;
-        gap: 16px;
+        gap: 1rem;
+        min-height: 4rem;
       }
-
-      .faq-question:hover {
-        color: var(--pink-400);
-      }
-
-      .faq-icon {
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-        transition: transform 0.3s;
-        color: var(--pink-400);
-      }
-
-      .faq-item.open .faq-icon {
-        transform: rotate(45deg);
-      }
-
-      .faq-answer {
-        max-height: 0;
-        overflow: hidden;
-        transition:
-          max-height 0.3s ease,
-          padding 0.3s ease;
-      }
-
-      .faq-item.open .faq-answer {
-        max-height: 300px;
-        padding-bottom: 24px;
-      }
-
-      .faq-answer p {
-        color: var(--text-secondary);
-        line-height: 1.7;
-        font-size: 0.98rem;
-      }
-
-      /* ===== Download CTA Section ===== */
-      .cta {
-        background: linear-gradient(
-          135deg,
-          var(--pink-400) 0%,
-          var(--pink-500) 50%,
-          var(--pink-600) 100%
-        );
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .cta::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(
-          circle at 30% 50%,
-          rgba(255, 255, 255, 0.08) 0%,
-          transparent 50%
-        );
-      }
-
-      .cta .container {
-        position: relative;
-        z-index: 1;
-      }
-
-      .cta h2 {
-        color: var(--white);
-        margin-bottom: 16px;
-      }
-
-      .cta-subtitle {
-        color: rgba(255, 255, 255, 0.85);
-        font-size: 1.15rem;
-        margin-bottom: 40px;
-        max-width: 500px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .btn-white {
+      .logo {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        background: var(--white);
-        color: var(--pink-500);
-        padding: 18px 36px;
-        border-radius: 50px;
+        gap: 0.6rem;
+        font-family: var(--serif);
         font-weight: 700;
-        font-size: 1.1rem;
-        transition: all 0.3s;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        font-size: 1.6rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .logo img {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+      .site-nav ul {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .site-nav a {
+        display: inline-block;
+        padding: 0.5rem 0.8rem;
+        color: var(--ink-2);
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        border-radius: 999px;
+      }
+      .site-nav a:hover {
+        background: var(--tint);
+      }
+      .site-nav .nav-cta {
+        background: var(--pink);
+        color: #fff;
+        margin-inline-start: 0.4rem;
+      }
+      .site-nav .nav-cta:hover {
+        background: var(--pink-dark);
+      }
+      @media (max-width: 760px) {
+        .site-nav li:not(:last-child) {
+          display: none;
+        }
       }
 
-      .btn-white:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-        color: var(--pink-600);
+      /* Hero */
+      .hero {
+        background: linear-gradient(var(--wash), var(--paper) 70%);
+        padding-block: 4rem 5rem;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 3rem;
+      }
+      .hero-copy {
+        display: grid;
+        gap: 1.4rem;
+        justify-items: start;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .pills li {
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .pills li:nth-child(1) {
+        background: var(--pink-soft);
+        color: var(--pink-text);
+      }
+      .pills li:nth-child(2) {
+        background: var(--green-soft);
+        color: var(--green-text);
+      }
+      .pills li:nth-child(3) {
+        background: var(--violet-soft);
+        color: var(--violet-text);
+      }
+      .hero-visual {
+        position: relative;
+        justify-self: center;
+      }
+      .hero-visual .mascot {
+        position: absolute;
+        width: 120px;
+        inset-inline-end: -40px;
+        inset-block-start: -36px;
+        z-index: 2;
       }
 
-      .btn-white svg {
+      .phone {
+        width: min(320px, 78vw);
+        border-radius: 46px;
+        padding: 10px;
+        background: var(--ink);
+      }
+      .phone img {
+        border-radius: 37px;
+        width: 100%;
+        aspect-ratio: 780 / 1688;
+        object-fit: cover;
+        background: var(--paper);
+      }
+
+      @media (max-width: 860px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .hero-copy {
+          justify-items: center;
+        }
+        .hero-actions,
+        .pills {
+          justify-content: center;
+        }
+        .lead {
+          margin-inline: auto;
+        }
+        .hero-visual .mascot {
+          inset-inline-end: -24px;
+          width: 96px;
+        }
+      }
+
+      /* Features */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
+        display: grid;
+        gap: 0.6rem;
+        align-content: start;
+      }
+      .card p {
+        color: var(--muted);
+      }
+      .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 0.4rem;
+      }
+      .icon svg {
         width: 22px;
         height: 22px;
       }
-
-      .cta-note {
-        margin-top: 20px;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.9rem;
+      .i-pink {
+        background: var(--pink-soft);
+        color: var(--pink);
       }
-
-      /* ===== Footer ===== */
-      footer {
-        background: var(--text-primary);
-        color: rgba(255, 255, 255, 0.6);
-        padding: 60px 0 40px;
+      .i-green {
+        background: var(--green-soft);
+        color: var(--green-text);
       }
-
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr;
-        gap: 60px;
-        margin-bottom: 40px;
+      .i-violet {
+        background: var(--violet-soft);
+        color: var(--violet);
       }
-
-      .footer-brand {
-        max-width: 320px;
+      .i-amber {
+        background: var(--amber-soft);
+        color: var(--amber-text);
       }
-
-      .footer-logo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 800;
-        font-size: 1.3rem;
-        color: var(--white);
-        margin-bottom: 16px;
-      }
-
-      .footer-logo img {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-      }
-
-      .footer-brand p {
-        line-height: 1.7;
-        font-size: 0.95rem;
-      }
-
-      .footer-col h4 {
-        color: var(--white);
-        font-size: 0.9rem;
+      .pro-tag {
+        justify-self: start;
+        font-size: 0.72rem;
         font-weight: 700;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 20px;
+        color: var(--pink-text);
+        background: var(--pink-soft);
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
       }
 
-      .footer-col ul {
+      /* Spotlight rows */
+      .spotlight {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 3rem;
+      }
+      .spotlight + .spotlight {
+        margin-top: 5rem;
+      }
+      .spotlight:nth-of-type(even) .spot-visual {
+        order: -1;
+      }
+      .spot-copy {
+        display: grid;
+        gap: 1.1rem;
+        justify-items: start;
+      }
+      .spot-visual {
+        justify-self: center;
+      }
+      .checks {
         list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .checks li {
         display: flex;
-        flex-direction: column;
-        gap: 12px;
+        gap: 0.6rem;
+        align-items: flex-start;
+        color: var(--ink-2);
+      }
+      .checks li::before {
+        content: "";
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin-top: 0.15rem;
+        border-radius: 50%;
+        background: var(--green)
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+          center / 13px no-repeat;
+      }
+      @media (max-width: 860px) {
+        .spotlight {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .spotlight:nth-of-type(even) .spot-visual {
+          order: 0;
+        }
       }
 
-      .footer-col a {
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 0.95rem;
-        transition: color 0.2s;
+      /* Gallery */
+      .gallery {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        padding-block-end: 1rem;
+        padding-inline: max(1.25rem, calc((100vw - var(--max)) / 2 + 1.25rem));
+        scroll-padding-inline: max(1.25rem, calc((100vw - var(--max)) / 2 + 1.25rem));
+        list-style: none;
+        margin: 0;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+      }
+      .gallery li {
+        flex: 0 0 min(260px, 70vw);
+        scroll-snap-align: start;
+      }
+      .gallery img {
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        aspect-ratio: 1206 / 2622;
+        width: 100%;
+        background: var(--surface);
       }
 
-      .footer-col a:hover {
-        color: var(--pink-300);
+      /* Privacy band */
+      .privacy {
+        background: var(--surface);
+        border-block: 1px solid var(--border);
+      }
+      .privacy .grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .privacy .card {
+        background: var(--paper);
+      }
+      .privacy-note {
+        margin-top: 2rem;
+        text-align: center;
+        color: var(--muted);
       }
 
-      .footer-bottom {
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        padding-top: 24px;
+      /* Plans */
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        align-items: stretch;
+      }
+      .plan {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 2rem;
+        display: grid;
+        gap: 1.2rem;
+        align-content: start;
+      }
+      .plan.featured {
+        border: 2px solid var(--pink);
+        background: #fdf2f8;
+      }
+      .plan h3 {
+        font-size: 1.7rem;
+      }
+      .plan .price {
+        font-weight: 700;
+        color: var(--ink-2);
+      }
+      .plan-options {
+        display: grid;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .plan-options li {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        gap: 1rem;
+        padding: 0.7rem 0.9rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        font-weight: 600;
+      }
+      .plan-options span {
+        color: var(--muted);
+        font-weight: 500;
+        text-align: end;
+      }
+      .fine {
         font-size: 0.85rem;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 1.5rem;
       }
 
-      /* ===== Scroll Animations ===== */
-      .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition:
-          opacity 0.6s ease,
-          transform 0.6s ease;
+      /* FAQ */
+      .faq-list {
+        max-width: 760px;
+        margin-inline: auto;
+        display: grid;
+        gap: 0.75rem;
       }
-
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
+      .faq-list details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
       }
-
-      /* ===== Responsive ===== */
-      @media (max-width: 1024px) {
-        .hero .container {
-          grid-template-columns: 1fr;
-          text-align: center;
-          gap: 50px;
-        }
-
-        .hero-content {
-          max-width: 600px;
-          margin: 0 auto;
-        }
-
-        .hero-buttons {
-          justify-content: center;
-        }
-
-        .hero-trust {
-          justify-content: center;
-        }
-
-        .feature-card {
-          width: calc((100% - 32px) / 2);
-        }
-
-        .privacy-wrapper {
-          grid-template-columns: 1fr;
-          padding: 50px 36px;
-          text-align: center;
-        }
-
-        .privacy-content h2 {
-          text-align: center;
-        }
-
-        .privacy-checklist {
-          align-items: center;
-        }
-
-        .footer-grid {
-          grid-template-columns: 1fr;
-          gap: 40px;
-        }
+      .faq-list summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.1rem 1.25rem;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
       }
-
-      @media (max-width: 768px) {
-        section {
-          padding: 70px 0;
+      .faq-list summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq-list summary::before {
+        content: "";
+        flex-shrink: 0;
+        width: 1.1em;
+        height: 1.1em;
+        background-color: var(--pink);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+          no-repeat center / contain;
+        rotate: -90deg;
+      }
+      .faq-list summary:dir(rtl)::before {
+        rotate: 90deg;
+      }
+      .faq-list details[open] > summary::before {
+        rotate: 0deg;
+      }
+      .faq-list details > p {
+        padding: 0 1.25rem 1.2rem calc(1.25rem + 1.1em + 0.75rem);
+        color: var(--ink-2);
+      }
+      .faq-list details::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+      .faq-list details:not([open])::details-content {
+        block-size: 0;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .faq-list summary::before {
+          transition: rotate 0.2s;
         }
-
-        .nav-links {
-          display: none;
-        }
-
-        .mobile-menu-btn {
-          display: block;
-        }
-
-        .nav-links.active {
-          display: flex;
-          flex-direction: column;
-          position: absolute;
-          top: 72px;
-          left: 0;
-          right: 0;
-          background: var(--white);
-          padding: 24px;
-          gap: 20px;
-          box-shadow: var(--shadow-md);
-          border-bottom-left-radius: var(--radius-sm);
-          border-bottom-right-radius: var(--radius-sm);
-        }
-
-        .feature-card {
-          width: 100%;
-        }
-
-        .showcase-card {
-          width: 160px;
-        }
-
-        .steps {
-          grid-template-columns: 1fr;
-          gap: 50px;
-        }
-
-        .steps::before {
-          display: none;
-        }
-
-        .hero-screenshot {
-          max-width: 300px;
-        }
-
-        .footer-bottom {
-          flex-direction: column;
-          gap: 12px;
-          text-align: center;
-        }
-
-        .hero-trust {
-          flex-direction: column;
-          gap: 12px;
+        .faq-list details::details-content {
+          transition: block-size, content-visibility;
+          transition-duration: 0.3s;
+          transition-timing-function: ease-in-out;
+          transition-behavior: allow-discrete;
         }
       }
 
-      @media (max-width: 480px) {
-        .hero {
-          padding: 120px 0 70px;
-        }
+      /* CTA */
+      .cta {
+        text-align: center;
+      }
+      .cta-box {
+        background: var(--pink-soft);
+        border-radius: 32px;
+        padding: 3.5rem 1.5rem;
+        display: grid;
+        gap: 1.2rem;
+        justify-items: center;
+      }
+      .cta-box img {
+        width: 120px;
+      }
 
-        .hero-buttons {
-          flex-direction: column;
-          width: 100%;
-        }
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding-block: 2.5rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      footer ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      footer a {
+        color: var(--ink-2);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
 
-        .btn-primary,
-        .btn-white {
-          width: 100%;
-          justify-content: center;
-        }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
 
-        .showcase-card {
-          width: 140px;
-        }
-
-        .privacy-wrapper {
-          padding: 40px 24px;
-        }
-
-        .shield-graphic {
-          width: 180px;
-          height: 180px;
+      @media (forced-colors: active) {
+        .btn,
+        .card,
+        .plan,
+        .faq-list details {
+          border: 1px solid CanvasText;
         }
       }
     </style>
   </head>
   <body>
-    <!-- ===== Navigation ===== -->
-    <nav>
-      <div class="nav-inner">
-        <a href="#" class="nav-logo">
-          <img
-            src="images/screenshots/icon.png"
-            alt="Posy icon"
-            onerror="
-              this.style.display = 'none';
-              this.nextElementSibling.style.display = 'flex';
-            "
-          />
-          <span class="nav-logo-placeholder" style="display: none">🌸</span>
-          Posy
-        </a>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#features">Features</a></li>
-          <li><a href="#screenshots">Screenshots</a></li>
-          <li><a href="#privacy">Privacy</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li>
-            <a
-              href="https://apps.apple.com/us/app/posy-period-tracker-log/id6758400519"
-              class="nav-cta"
-              >Download Free</a
-            >
-          </li>
-        </ul>
-        <button
-          class="mobile-menu-btn"
-          onclick="
-            document.getElementById('navLinks').classList.toggle('active')
-          "
-          aria-label="Toggle menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="#top"><img src="images/screenshots/icon.png" alt="" width="34" height="34" />Posy</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#premium">Premium</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a class="nav-cta" href="https://apps.apple.com/app/id6758400519">Download</a></li>
+          </ul>
+        </nav>
       </div>
-    </nav>
+    </header>
 
-    <!-- ===== Hero Section ===== -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
-              <path
-                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-              />
-            </svg>
-            Free on the App Store
-          </div>
-          <h1>Your cycle, <span>beautifully</span> tracked</h1>
-          <p class="hero-description">
-            Posy is a simple, gorgeous period tracker that puts your privacy
-            first. Track your cycle, predict future periods, log your mood and
-            symptoms, and discover insights about your body — all without
-            sharing a single byte of data.
-          </p>
-          <div class="hero-buttons">
-            <a
-              href="https://apps.apple.com/us/app/posy-period-tracker-log/id6758400519"
-              class="btn-primary"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
-                />
-              </svg>
-              Download for iOS
-            </a>
-            <a href="#features" class="btn-secondary">Learn more ↓</a>
-          </div>
-          <div class="hero-trust">
-            <div class="trust-item">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              100% private
-            </div>
-            <div class="trust-item">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M12 2v20M2 12h20" />
-                <circle cx="12" cy="12" r="10" />
-              </svg>
-              No account needed
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-screenshot">
-            <!-- Decorative flowers -->
-            <div class="deco-flower deco-flower-1">
-              <svg viewBox="0 0 80 80" fill="none">
-                <circle cx="40" cy="20" r="16" fill="#fcd5dd" opacity="0.8" />
-                <circle cx="56" cy="36" r="16" fill="#f5a0b1" opacity="0.7" />
-                <circle cx="48" cy="56" r="16" fill="#fcd5dd" opacity="0.8" />
-                <circle cx="28" cy="52" r="16" fill="#f5a0b1" opacity="0.7" />
-                <circle cx="24" cy="34" r="16" fill="#fcd5dd" opacity="0.8" />
-                <circle cx="40" cy="38" r="12" fill="#e8758c" />
-                <circle cx="40" cy="38" r="6" fill="#fce8ed" />
-              </svg>
-            </div>
-            <div class="deco-flower deco-flower-2">
-              <svg viewBox="0 0 60 60" fill="none">
-                <circle cx="30" cy="14" r="12" fill="#fce8ed" opacity="0.9" />
-                <circle cx="43" cy="26" r="12" fill="#fcd5dd" opacity="0.8" />
-                <circle cx="37" cy="42" r="12" fill="#fce8ed" opacity="0.9" />
-                <circle cx="21" cy="40" r="12" fill="#fcd5dd" opacity="0.8" />
-                <circle cx="17" cy="25" r="12" fill="#fce8ed" opacity="0.9" />
-                <circle cx="30" cy="28" r="9" fill="#f5a0b1" />
-                <circle cx="30" cy="28" r="4" fill="#fff5f7" />
-              </svg>
-            </div>
-
-            <!-- Decorative hearts -->
-            <div class="deco-heart deco-heart-1">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="#f5a0b1">
-                <path
-                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                />
-              </svg>
-            </div>
-            <div class="deco-heart deco-heart-2">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="#fcd5dd">
-                <path
-                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                />
-              </svg>
-            </div>
-
-            <img
-              src="images/screenshots/1.png"
-              alt="Posy app showing current cycle day, phases, and the Posy mascot"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Features Section ===== -->
-    <section class="features" id="features">
-      <div class="container">
-        <h2 class="reveal">
-          Everything you need, <span>nothing you don't</span>
-        </h2>
-        <p class="section-subtitle reveal">
-          Posy gives you powerful cycle tracking in a beautifully simple
-          package.
-        </p>
-
-        <div class="features-grid">
-          <div class="feature-card reveal">
-            <div class="feature-icon feature-icon-pink">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
-              </svg>
-            </div>
-            <h3>Cycle Tracking</h3>
-            <p>
-              See exactly where you are in your cycle with a beautiful,
-              intuitive home screen. Know your current phase at a glance.
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-copy">
+            <span class="eyebrow">Free on the App Store · iPhone &amp; iPad</span>
+            <h1>Your cycle, <em>at a glance</em></h1>
+            <p class="lead">
+              A calm, private period tracker. See where you are in your cycle, plan up to two years ahead and log how you
+              feel in seconds. Everything stays on your iPhone.
             </p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon feature-icon-purple">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </div>
-            <h3>Future Predictions</h3>
-            <p>
-              Predict your upcoming periods, fertile windows, and ovulation days
-              up to 2 years ahead with smart cycle analysis.
-            </p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon feature-icon-coral">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <path
-                  d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
-                />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
-            </div>
-            <h3>Daily Log</h3>
-            <p>
-              Record your flow intensity, mood, and symptoms each day. Build a
-              complete picture of your menstrual health over time.
-            </p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon feature-icon-amber">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <line x1="18" y1="20" x2="18" y2="10" />
-                <line x1="12" y1="20" x2="12" y2="4" />
-                <line x1="6" y1="20" x2="6" y2="14" />
-              </svg>
-            </div>
-            <h3>Insights & Trends</h3>
-            <p>
-              Discover patterns with cycle variation charts, flow intensity
-              history, and your most common symptoms over time.
-            </p>
-          </div>
-
-          <div class="feature-card reveal">
-            <div class="feature-icon feature-icon-green">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <h3>100% Private</h3>
-            <p>
-              Your data never leaves your device. No accounts, no servers, no
-              tracking. Your body, your data, your business.
-            </p>
-          </div>
-
-          <!-- <div class="feature-card reveal">
-            <div class="feature-icon feature-icon-blue">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-              >
-                <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
-                <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
-              </svg>
-            </div>
-             <h3>Healthy Tips</h3>
-            <p>
-              Get personalized health tips and educational content tailored to
-              your current cycle phase. Learn about your body as you track.
-            </p>
-          </div> -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== App Showcase Section ===== -->
-    <section class="showcase" id="screenshots">
-      <div class="container">
-        <h2 class="reveal">See <span>Posy</span> in action</h2>
-        <p class="section-subtitle reveal">
-          Designed with care to be the most intuitive and delightful period
-          tracker you've ever used.
-        </p>
-
-        <div class="showcase-scroll reveal">
-          <div class="showcase-card">
-            <img
-              src="images/screenshots/1.png"
-              alt="Posy home screen showing current cycle day, phase information, and the adorable Posy mascot"
-            />
-          </div>
-          <div class="showcase-card">
-            <img
-              src="images/screenshots/2.png"
-              alt="Posy calendar view with future cycle predictions up to 2 years ahead"
-            />
-          </div>
-          <div class="showcase-card">
-            <img
-              src="images/screenshots/3.png"
-              alt="Posy daily log for tracking mood, flow intensity, and symptoms"
-            />
-          </div>
-          <div class="showcase-card">
-            <img
-              src="images/screenshots/4.png"
-              alt="Posy insights showing cycle variation, flow intensity, and most common symptoms"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Privacy Section ===== -->
-    <section class="privacy" id="privacy">
-      <div class="container">
-        <div class="privacy-wrapper reveal">
-          <div class="privacy-content">
-            <h2>Your privacy is <span>non-negotiable</span></h2>
-            <p class="privacy-description">
-              In a world where health apps sell your most intimate data, Posy
-              takes a different approach. Your data stays on your device —
-              period.
-            </p>
-            <ul class="privacy-checklist">
-              <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://apps.apple.com/app/id6758400519">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
+                  />
                 </svg>
-                No data collection whatsoever
-              </li>
-              <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                No accounts or sign-up required
-              </li>
-              <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                No analytics or tracking tools
-              </li>
-              <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                No third-party data sharing
-              </li>
-              <li>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Export or delete your data anytime
-              </li>
+                Download on the App Store
+              </a>
+              <a class="btn btn-ghost" href="#features">See features</a>
+            </div>
+            <ul class="pills" aria-label="Privacy promise">
+              <li>Zero ads</li>
+              <li>Zero tracking</li>
+              <li>100% on-device</li>
             </ul>
           </div>
-          <div class="privacy-visual">
-            <div class="shield-graphic">
-              <div class="shield-ring"></div>
-              <svg viewBox="0 0 200 200" fill="none">
-                <defs>
-                  <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f5a0b1" />
-                    <stop offset="100%" stop-color="#e8758c" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M100 20 L170 50 L170 100 C170 145 140 170 100 185 C60 170 30 145 30 100 L30 50 Z"
-                  fill="url(#shieldGrad)"
-                  opacity="0.15"
-                />
-                <path
-                  d="M100 35 L158 58 L158 100 C158 137 133 158 100 172 C67 158 42 137 42 100 L42 58 Z"
-                  fill="url(#shieldGrad)"
-                  opacity="0.1"
-                />
-                <path
-                  d="M100 50 L145 68 L145 100 C145 128 126 146 100 158 C74 146 55 128 55 100 L55 68 Z"
-                  fill="none"
-                  stroke="#e8758c"
-                  stroke-width="1.5"
-                  opacity="0.4"
-                />
-                <!-- Checkmark -->
-                <path
-                  d="M78 100 L93 115 L122 86"
-                  stroke="#e8758c"
-                  stroke-width="6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  fill="none"
-                />
-                <!-- Lock icon -->
-                <rect
-                  x="88"
-                  y="130"
-                  width="24"
-                  height="18"
-                  rx="3"
-                  fill="#e8758c"
-                  opacity="0.6"
-                />
-                <path
-                  d="M93 130 L93 124 C93 120 96 117 100 117 C104 117 107 120 107 124 L107 130"
-                  stroke="#e8758c"
-                  stroke-width="2.5"
-                  fill="none"
-                  opacity="0.6"
-                />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== How It Works Section ===== -->
-    <section class="how-it-works">
-      <div class="container">
-        <h2 class="reveal">Get started in <span>seconds</span></h2>
-        <p class="section-subtitle reveal">
-          No accounts, no setup wizards, no endless questions. Just download and
-          start tracking.
-        </p>
-
-        <div class="steps">
-          <div class="step reveal">
-            <div class="step-number">1</div>
-            <h3>Download Posy</h3>
-            <p>
-              Get Posy for free from the App Store. No sign-up or account needed
-              — just open and go.
-            </p>
-          </div>
-          <div class="step reveal">
-            <div class="step-number">2</div>
-            <h3>Log Your Cycle</h3>
-            <p>
-              Record your period start date, log daily flow, moods, and symptoms
-              with a few simple taps.
-            </p>
-          </div>
-          <div class="step reveal">
-            <div class="step-number">3</div>
-            <h3>Discover Insights</h3>
-            <p>
-              Get predictions for future cycles and uncover patterns in your
-              mood, symptoms, and cycle length.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ Section ===== -->
-    <section class="faq" id="faq">
-      <div class="container">
-        <h2 class="reveal">Frequently asked <span>questions</span></h2>
-        <p class="section-subtitle reveal">
-          Got questions? We've got answers. If there's something else on your
-          mind, feel free to reach out.
-        </p>
-
-        <div class="faq-list reveal">
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Is Posy really free?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Yes! Posy is completely free to download and use. There are no
-                hidden fees, subscriptions, or in-app purchases. All features
-                are available from day one.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Where is my data stored?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                All your data is stored locally on your device only. Posy has no
-                servers, no cloud storage, and no way to access your
-                information. Your health data never leaves your phone.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              How accurate are the cycle predictions?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Posy uses your logged cycle history to calculate predictions.
-                The more cycles you track, the more accurate your predictions
-                become. Predictions include period dates, fertile windows, and
-                ovulation estimates up to 2 years into the future.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              What can I log each day?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                You can log your period flow (spotting, light, medium, heavy),
-                mood (happy, calm, sad, anxious, irritable, energetic, tired,
-                sensitive), and physical symptoms (headache, backache, breast
-                tenderness, fatigue, nausea, cramps, and more).
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Can I export or back up my data?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Yes! You can export your data anytime from Settings. Since all
-                data is stored locally, we recommend backing up regularly. You
-                can also import data from a previous backup if you switch
-                devices.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Does Posy work without internet?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Absolutely. Posy works 100% offline. Since there's no server
-                communication, you never need an internet connection. Track your
-                cycle anywhere, anytime.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              How do I delete my data?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Go to Settings &gt; Delete All Data to permanently erase all
-                your information from the app. Since your data is only stored on
-                your device, deleting it is instant and irreversible — there are
-                no server copies to worry about.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              Is Posy available on Android?
-              <svg
-                class="faq-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-              >
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Posy is currently available on iOS (iPhone and iPad). An Android
-                version is not available at this time, but stay tuned for future
-                updates.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Download CTA Section ===== -->
-    <section class="cta" id="download">
-      <div class="container">
-        <h2>Start tracking with Posy today</h2>
-        <p class="cta-subtitle">
-          Beautiful, simple, and completely private. Your cycle tracker should
-          respect your body and your data.
-        </p>
-        <a
-          href="https://apps.apple.com/us/app/posy-period-tracker-log/id6758400519"
-          class="btn-white"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
-            />
-          </svg>
-          Download on the App Store
-        </a>
-        <p class="cta-note">No account required &middot; iOS 15.1+</p>
-      </div>
-    </section>
-
-    <!-- ===== Footer ===== -->
-    <footer>
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <div class="footer-logo">
+          <div class="hero-visual">
+            <img class="mascot" src="images/v2/mascot-love.webp" alt="" width="320" height="320" />
+            <div class="phone">
               <img
-                src="images/screenshots/icon.png"
-                alt="Posy icon"
-                onerror="this.style.display = 'none'"
+                src="images/v2/app-today.webp"
+                width="780"
+                height="1688"
+                alt="Posy Today screen: a cycle ring at day 5 of the menstrual phase, with the next period and fertile window below"
+                fetchpriority="high"
               />
-              Posy
             </div>
-            <p>
-              A beautifully simple period tracker that puts your privacy first.
-              Track your cycle, predict future periods, and discover insights
-              about your body.
+          </div>
+        </div>
+      </section>
+
+      <section id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Everything you need, nothing you don't</span>
+            <h2 id="features-title">Simple to use, <em>lovely to look at</em></h2>
+            <p class="lead">No account, no clutter. Open the app and know where you are in your cycle.</p>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <div class="icon i-pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" stroke-width="3.2" />
+                </svg>
+              </div>
+              <h3>Cycle at a glance</h3>
+              <p>A clear cycle ring shows your day, your phase and when your next period and fertile window start.</p>
+            </article>
+            <article class="card">
+              <div class="icon i-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+                  <path d="M3.5 10h17M8 3v4M16 3v4" />
+                </svg>
+              </div>
+              <h3>Predictions you can plan with</h3>
+              <p>Period, fertile window and ovulation on a scrolling calendar. Premium extends the forecast to 2 years.</p>
+            </article>
+            <article class="card">
+              <div class="icon i-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+                </svg>
+              </div>
+              <h3>Log in one tap</h3>
+              <p>Flow, mood, symptoms and notes. Quick check-ins on the Today screen make daily logging take seconds.</p>
+            </article>
+            <article class="card">
+              <div class="icon i-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+                </svg>
+              </div>
+              <h3>Insights &amp; patterns</h3>
+              <p>See how regular your cycles are, how long your periods last and which symptoms come back.</p>
+            </article>
+            <article class="card">
+              <div class="icon i-pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+                  <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+                  <rect x="3.5" y="13.5" width="17" height="7" rx="2" />
+                </svg>
+              </div>
+              <span class="pro-tag">Premium</span>
+              <h3>Home &amp; Lock Screen widgets</h3>
+              <p>Your day, phase and next period without opening the app. Discreet text when you want it.</p>
+            </article>
+            <article class="card">
+              <div class="icon i-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z" />
+                  <path d="M14 3.5v5h5M9 13h6M9 16.5h4" />
+                </svg>
+              </div>
+              <span class="pro-tag">Premium</span>
+              <h3>Doctor-ready PDF</h3>
+              <p>Export your cycles, phases and symptoms as a clean report for your next appointment. Made on your phone.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tour-title">
+        <div class="wrap">
+          <h2 id="tour-title" class="visually-hidden">A closer look</h2>
+
+          <div class="spotlight">
+            <div class="spot-copy">
+              <span class="eyebrow">Calendar</span>
+              <h2>Plan ahead <em>with confidence</em></h2>
+              <p class="lead">
+                A continuous calendar shows logged periods, predicted periods, fertile days and ovulation, so trips and
+                plans are easy to check.
+              </p>
+              <ul class="checks">
+                <li>Predictions learn from the cycles you log</li>
+                <li>Jump to any month in one tap</li>
+                <li>Up to 2 years of forecasts with Premium</li>
+              </ul>
+            </div>
+            <div class="spot-visual phone">
+              <img
+                src="images/v2/app-calendar.webp"
+                width="780"
+                height="1688"
+                loading="lazy"
+                alt="Posy calendar with period, fertile window and ovulation days marked"
+              />
+            </div>
+          </div>
+
+          <div class="spotlight">
+            <div class="spot-copy">
+              <span class="eyebrow">Insights</span>
+              <h2>Spot patterns, <em>export to PDF</em></h2>
+              <p class="lead">
+                Your cycle history becomes a clear picture: average cycle and period length, how steady your cycles are and
+                your symptom patterns.
+              </p>
+              <ul class="checks">
+                <li>Visual cycle history, phase by phase</li>
+                <li>Symptom trends across cycles</li>
+                <li>PDF report for your doctor with Premium</li>
+              </ul>
+            </div>
+            <div class="spot-visual phone">
+              <img
+                src="images/v2/app-insights.webp"
+                width="780"
+                height="1688"
+                loading="lazy"
+                alt="Posy insights with average cycle length, period length and cycle history bars"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="gallery-title" style="padding-top: 0">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="gallery-title">See Posy <em>in action</em></h2>
+          </div>
+        </div>
+        <ul class="gallery" tabindex="0" aria-label="App screenshots, scroll sideways">
+          <li><img src="images/v2/shot-1.webp" width="640" height="1391" loading="lazy" alt="Your cycle, at a glance: the Today screen" /></li>
+          <li><img src="images/v2/shot-2.webp" width="640" height="1391" loading="lazy" alt="Your cycle on your Home Screen: Home and Lock Screen widgets" /></li>
+          <li><img src="images/v2/shot-3.webp" width="640" height="1391" loading="lazy" alt="Plan ahead with confidence: 2-year calendar forecast" /></li>
+          <li><img src="images/v2/shot-4.webp" width="640" height="1391" loading="lazy" alt="Log how you feel in seconds: flow, mood, symptoms and notes" /></li>
+          <li><img src="images/v2/shot-5.webp" width="640" height="1391" loading="lazy" alt="Spot patterns, export to PDF: insights and doctor report" /></li>
+          <li><img src="images/v2/shot-6.webp" width="640" height="1391" loading="lazy" alt="Discreet alerts and Face ID lock" /></li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="privacy" aria-labelledby="privacy-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Built for privacy</span>
+            <h2 id="privacy-title">Zero ads. Zero tracking. <em>100% on-device.</em></h2>
+            <p class="lead">
+              Your cycle is personal. Posy keeps every log on your iPhone. There is no account to create and no server that
+              stores your health data.
             </p>
           </div>
-          <div class="footer-col">
-            <h4>App</h4>
-            <ul>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#screenshots">Screenshots</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li>
-                <a
-                  href="https://apps.apple.com/us/app/posy-period-tracker-log/id6758400519"
-                  >Download</a
-                >
-              </li>
-            </ul>
+          <div class="grid">
+            <article class="card">
+              <h3>No ads, ever</h3>
+              <p>No ad SDKs and no advertising ID. Posy is paid for by people who choose Premium, not by advertisers.</p>
+            </article>
+            <article class="card">
+              <h3>No tracking</h3>
+              <p>No analytics or tracking tools. Your data is never shared with or sold to anyone.</p>
+            </article>
+            <article class="card">
+              <h3>Stays on your phone</h3>
+              <p>Logs, notes and reports are made and stored on your device. Posy works fully offline.</p>
+            </article>
+            <article class="card">
+              <h3>Discreet by design</h3>
+              <p>Face ID lock, discreet notification text and widgets that do not say "period" unless you want them to.</p>
+            </article>
           </div>
-          <div class="footer-col">
-            <h4>Legal & Support</h4>
-            <ul>
-              <li><a href="privacy.html">Privacy Policy</a></li>
-              <li><a href="support.html">Support</a></li>
-              <li><a href="mailto:xcanchal@gmail.com">Contact</a></li>
-            </ul>
+          <p class="privacy-note">Read the full <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+      </section>
+
+      <section id="premium" aria-labelledby="premium-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Free to start</span>
+            <h2 id="premium-title">Free forever, <em>Premium if you want more</em></h2>
+            <p class="lead">Core tracking is free and stays free. Premium adds long-range planning and extras.</p>
+          </div>
+          <div class="plans">
+            <article class="plan">
+              <h3>Free</h3>
+              <p class="price">No account needed</p>
+              <ul class="checks">
+                <li>Cycle ring, phases and predictions for the next cycles</li>
+                <li>Daily logging: flow, mood, symptoms and notes</li>
+                <li>Insights for your last 3 cycles</li>
+                <li>Local reminders, Face ID lock and discreet mode</li>
+                <li>Backup and import of your data</li>
+              </ul>
+            </article>
+            <article class="plan featured">
+              <h3>Premium</h3>
+              <p class="price">Everything in Free, plus:</p>
+              <ul class="checks">
+                <li>2-year period, fertile window and ovulation forecast</li>
+                <li>Full cycle history and symptom patterns</li>
+                <li>Home &amp; Lock Screen widgets</li>
+                <li>Doctor-ready PDF health report</li>
+              </ul>
+              <ul class="plan-options" aria-label="Premium plans">
+                <li>Yearly <span>7-day free trial</span></li>
+                <li>Monthly <span>7-day free trial</span></li>
+                <li>Lifetime <span>One-time payment</span></li>
+              </ul>
+            </article>
+          </div>
+          <p class="fine">
+            Prices are shown in the App Store in your local currency. Subscriptions renew automatically and can be cancelled
+            at any time in your Apple ID settings. See the <a href="terms.html">Terms of Use</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title" class="privacy">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="faq-title">Questions, <em>answered</em></h2>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Is Posy free?</summary>
+              <p>
+                Yes. Downloading Posy and all core tracking are free, with no ads. Posy Premium is optional and adds a 2-year
+                forecast, full history, widgets and PDF reports. You can pay monthly or yearly (with a 7-day free trial), or
+                once for lifetime access.
+              </p>
+            </details>
+            <details>
+              <summary>Where is my data stored?</summary>
+              <p>
+                Only on your device. Posy has no accounts and no servers for health data, so nobody, including us, can see
+                your logs. Purchases are handled by Apple; we only receive an anonymous purchase status to unlock Premium.
+              </p>
+            </details>
+            <details>
+              <summary>How accurate are the predictions?</summary>
+              <p>
+                Posy uses the cycles you log to predict your next periods, fertile window and ovulation. The more cycles you
+                log, the better the predictions get. Posy is not a medical device and is not a method of contraception.
+              </p>
+            </details>
+            <details>
+              <summary>Which languages does Posy support?</summary>
+              <p>English, Spanish, French, German, Portuguese (Brazil) and Italian. Posy follows your iPhone language, and you can change it in Settings.</p>
+            </details>
+            <details>
+              <summary>Can I back up my data or move it to a new phone?</summary>
+              <p>
+                Yes. Export a backup file from Settings and import it on your new device. Because your data is only on your
+                phone, we recommend a backup from time to time.
+              </p>
+            </details>
+            <details>
+              <summary>Does Posy work without internet?</summary>
+              <p>Yes. Tracking, predictions, insights and reports all work offline. Internet is only needed to buy or restore Premium.</p>
+            </details>
+            <details>
+              <summary>How do I delete my data?</summary>
+              <p>Go to Settings and choose Clear All Data. Your data is erased from your device at once. There are no copies anywhere else.</p>
+            </details>
+            <details>
+              <summary>Is Posy available on Android?</summary>
+              <p>Not yet. Posy is available for iPhone and iPad.</p>
+            </details>
           </div>
         </div>
-        <div class="footer-bottom">
-          <span>&copy; 2026 Posy</span>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="cta-box">
+            <img src="images/v2/mascot-hurray.webp" alt="" width="320" height="320" loading="lazy" />
+            <h2 id="cta-title">Start tracking <em>with Posy</em></h2>
+            <p class="lead">Free on the App Store. No account needed.</p>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6758400519">Download on the App Store</a>
+          </div>
         </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>© 2026 Posy. Made with care, without trackers.</p>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
       </div>
     </footer>
-
-    <!-- ===== JavaScript ===== -->
-    <script>
-      // Sticky nav shadow on scroll
-      const nav = document.querySelector("nav");
-      window.addEventListener("scroll", () => {
-        nav.classList.toggle("scrolled", window.scrollY > 10);
-      });
-
-      // Scroll reveal animations
-      const revealElements = document.querySelectorAll(".reveal");
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-      );
-
-      revealElements.forEach((el) => observer.observe(el));
-
-      // FAQ accordion
-      document.querySelectorAll(".faq-question").forEach((button) => {
-        button.addEventListener("click", () => {
-          const item = button.parentElement;
-          const isOpen = item.classList.contains("open");
-
-          // Close all
-          document
-            .querySelectorAll(".faq-item")
-            .forEach((i) => i.classList.remove("open"));
-          document
-            .querySelectorAll(".faq-question")
-            .forEach((b) => b.setAttribute("aria-expanded", "false"));
-
-          // Open clicked (if it was closed)
-          if (!isOpen) {
-            item.classList.add("open");
-            button.setAttribute("aria-expanded", "true");
-          }
-        });
-      });
-
-      // Close mobile menu on link click
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.addEventListener("click", () => {
-          document.getElementById("navLinks").classList.remove("active");
-        });
-      });
-
-      // Smooth scroll for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", (e) => {
-          const target = document.querySelector(anchor.getAttribute("href"));
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-      });
-    </script>
   </body>
 </html>
