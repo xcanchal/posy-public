@@ -24,7 +24,7 @@ These Terms of Use govern your use of the Posy Period Tracker app ("Posy", "the 
 
 ## 3. Free Features
 
-Core period tracking features — including period logging, symptom and mood tracking, cycle predictions, and reminders — are free and will remain free forever.
+Core period tracking features (including period logging, symptom and mood tracking, cycle predictions, and reminders) are free and will remain free forever.
 
 ## 4. Use of the App
 
@@ -32,7 +32,7 @@ Posy is intended for personal, non-commercial use. You agree not to misuse the A
 
 ## 5. Health Disclaimer
 
-Posy is a personal health tracking tool and is not a medical device. The information provided by the App — including cycle predictions and fertile window estimates — is for informational purposes only and should not be used as a substitute for professional medical advice, diagnosis, or treatment.
+Posy is a personal health tracking tool and is not a medical device. The information provided by the App (including cycle predictions and fertile window estimates) is for informational purposes only and should not be used as a substitute for professional medical advice, diagnosis, or treatment.
 
 ## 6. Privacy
 
