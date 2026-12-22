@@ -1,6 +1,6 @@
 # Privacy Policy for Posy Period Tracker
 
-**Last updated: December 11, 2026**
+**Last updated: December 18, 2026**
 
 Posy is a privacy-first period tracker built on a simple promise: **zero ads, zero tracking, and 100% on-device health data.** Your cycle records, symptoms, moods, and notes never leave your device.
 
@@ -14,7 +14,7 @@ Posy contains **no advertisements, no ad SDKs, and no third-party behavioral ana
 
 ## In-App Purchases & Subscriptions
 
-Optional **Posy Premium** subscriptions are processed securely by Apple through the App Store. We use [RevenueCat](https://www.revenuecat.com/privacy) solely to validate anonymous App Store subscription receipts so the app can unlock Premium features and restore purchases across your devices.
+Optional **Posy Premium** subscriptions and the lifetime purchase are processed securely by Apple through the App Store. We use [RevenueCat](https://www.revenuecat.com/privacy) solely to validate anonymous App Store subscription receipts so the app can unlock Premium features and restore purchases across your devices.
 
 - RevenueCat receives only anonymous subscription and purchase status metadata (no name, email, or health data).
 - No cycle logs, symptoms, or personal health entries are ever shared with Apple or RevenueCat.
